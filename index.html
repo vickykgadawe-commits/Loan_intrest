@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111d32"><title>Gold Loan | Interest Calculator</title>
+<style>
+:root{--navy:#111d32;--navy2:#1b3152;--blue:#386cf4;--bg:#f3f6fb;--ink:#172238;--muted:#748097;--line:#e5eaf2;--green:#078b72;--shadow:0 14px 40px #1528470c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1060px)/2))}
+.head{max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff18;display:grid;place-items:center;font-size:24px}.brand b{font-size:18px}.brand small{display:block;color:#b9c8df;font-size:12px}.headtag{font-size:12px;color:#dce7f8;border:1px solid #ffffff30;border-radius:30px;padding:7px 11px}
+main{max-width:1060px;margin:26px auto;padding:0 18px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.intro h1{font-size:26px;letter-spacing:-.7px;margin:0}.intro p{margin:5px 0 0;color:var(--muted)}.autosave{color:var(--green);background:#e6f6f1;border-radius:30px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:0;border-radius:10px;padding:10px 15px;background:#e7ecf5;color:#53617a;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:17px}.cardhead{padding:18px 20px;border-bottom:1px solid var(--line)}.cardhead h2{margin:0;font-size:16px}.cardhead p{margin:4px 0 0;font-size:12px;color:var(--muted)}.pad{padding:20px}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:12px;font-weight:750;color:#53617a;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #dce3ed;border-radius:11px;background:#fbfcfe;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#7c9df5;box-shadow:0 0 0 3px #386cf41a}.field input.amount{font-size:19px;font-weight:750}
+.resultbox{margin-top:18px;background:linear-gradient(130deg,#142641,#203f69);border-radius:16px;padding:18px;color:#fff}.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:center}.resulttop span{font-size:12px;color:#c7d5e9}.slab{background:#ffffff18;border:1px solid #ffffff2b;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700}.resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}.metric{background:#ffffff10;border:1px solid #ffffff1c;border-radius:12px;padding:13px}.metric span{display:block;color:#c6d5e9;font-size:11px;text-transform:uppercase;letter-spacing:.4px}.metric strong{display:block;margin-top:7px;font-size:19px;font-variant-numeric:tabular-nums}.metric.day{background:#e6f6f1;color:#06614f}.metric.day span{color:#2f7f6e}.metric.total{background:#fff;color:var(--navy)}.metric.total span{color:#64728a}.metric.total strong{font-size:21px;color:#2459d7}.formula{font-size:11px;color:#c4d1e3;margin-top:13px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:900px}th{background:#f8fafd;color:#6c7890;text-transform:uppercase;font-size:10px;letter-spacing:.35px;text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:9px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.btn{border:0;border-radius:10px;padding:9px 13px;font:700 13px inherit;cursor:pointer;white-space:nowrap}.primary{background:var(--blue);color:#fff}.soft{background:#edf2ff;color:#2e59c8}.danger{background:#fff0f1;color:#c43e4b}.empty{text-align:center;color:var(--muted);padding:25px}.hint{font-size:11px;color:var(--muted);margin-top:9px}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:16px}
+.newshelf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.newshelf input{max-width:370px}.status{margin-top:10px;font-size:12px;color:var(--green)}.smallnote{font-size:12px;color:var(--muted);line-height:1.55}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1}
+@media(max-width:650px){header{padding:17px 16px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:23px}.pad{padding:15px}.calcgrid{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr 1fr}.metric.total{grid-column:1/-1}.cardhead{padding:15px}.headtag{font-size:10px}}
+</style></head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">₹</div><div><b>Gold Loan Calculator</b><small>Scheme master + monthly rates</small></div></div><span class="headtag">LIVE CALCULATION</span></div></header>
+<main>
+<div class="intro"><div><h1>Interest Calculator</h1><p>Scheme, loan amount aur days enter karein — amount range, tenure aur month ke hisaab se rate select hoga.</p></div><span class="autosave">● Data saved in this browser</span></div>
+<div class="tabs"><button class="tab active" data-tab="calc">Calculator</button><button class="tab" data-tab="master">Scheme Manager / Excel Import</button></div>
+<section id="calc">
+<div class="card"><div class="cardhead"><h2>Loan calculation</h2><p>Interest rate imported scheme master se automatically select hota hai.</p></div><div class="pad">
+<div class="calcgrid">
+<div class="field"><label for="scheme">SCHEME</label><select id="scheme"></select></div>
+<div class="field"><label for="amount">PRINCIPAL AMOUNT (₹)</label><input class="amount" id="amount" type="number" min="0" step="0.01" value="100000" placeholder="Enter loan amount"></div>
+<div class="field"><label for="days">LOAN PERIOD (DAYS)</label><input id="days" type="number" min="1" step="1" value="45" placeholder="Enter number of days"></div>
+<div class="field"><label for="yearBasis">INTEREST CALCULATION BASIS</label><select id="yearBasis"><option value="365">365 days</option><option value="360">360 days</option></select></div>
+</div>
+<div class="resultbox"><div class="resulttop"><span>APPLICABLE INTEREST RATE</span><b class="slab" id="slab">—</b></div>
+<div class="resultgrid">
+<div class="metric day"><span>Per day interest</span><strong id="perday">—</strong></div>
+<div class="metric"><span>Interest amount</span><strong id="interest">—</strong></div>
+<div class="metric"><span>Principal</span><strong id="principalOut">—</strong></div>
+<div class="metric total"><span>Total amount</span><strong id="total">—</strong></div></div>
+<div class="formula" id="formula"></div></div>
+<div class="hint">Rate selection: entered days se month number (1–30 = Month 1, 31–60 = Month 2...) niklega. Matching scheme + amount range + eligible tenure wali row use hogi. Interest actual entered days ke liye calculate hota hai.</div>
+</div></div>
+</section>
+<section id="master" class="hidden">
+<div class="card"><div class="cardhead"><h2>Scheme master Excel import</h2><p>Aapki photo jaisa format: ek row mein scheme, amount range, tenure aur Month 1–12 ke rates.</p></div>
+<div class="pad">
+<div class="newshelf"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="fieldinput"><button class="btn primary" id="importBtn" type="button">↑ Import Excel / CSV</button><button class="btn soft" id="templateBtn" type="button">↓ Download Excel template</button></div>
+<p class="smallnote">Required columns: <b>Type | Scheme | Minimum Limit | Max Limit | Tenure (Days) | 1 Month | 2 Month ... 12 Month</b>. Har different amount range / tenure ke liye alag row rakhein. Rate cells mein percentage number likhein, jaise 19.75.</p>
+<div id="importStatus" class="status" aria-live="polite"></div>
+</div></div>
+<div class="card"><div class="cardhead"><h2>Imported scheme rows</h2><p>Excel ki har row yahan ek rate rule ke roop mein save hoti hai.</p></div><div class="tablewrap"><table><thead><tr><th>Type</th><th>Scheme</th><th>Min limit</th><th>Max limit</th><th>Tenure days</th><th>Month 1</th><th>Month 2</th><th>Month 3</th><th>Month 4</th><th>Month 5</th><th>Month 6</th><th>Month 7</th><th>Month 8</th><th>Month 9</th><th>Month 10</th><th>Month 11</th><th>Month 12</th><th>Action</th></tr></thead><tbody id="masterRows"></tbody></table></div></div>
+<p class="hint">Import same file dobara karne par imported master replace hoga. Calculator matching row mein sabse chhota eligible Tenure Days choose karta hai jo entered loan days ko cover karta ho. Month column se us month ka rate liya jata hai.</p>
+</section>
+<div class="foot">Gold Loan Calculator • Single HTML file • Works offline after download (Excel .xlsx import needs internet; CSV works offline)</div>
+</main><div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="goldLoanSchemeMaster_rows_v6";
+const $=id=>document.getElementById(id);
+let records=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(d)?d:[]}catch(e){return []}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch(e){alert("Browser storage full/unavailable. Please export or clear space.");return false}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1900)}
+function money(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2}).format(n)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uniqueSchemes(){return [...new Set(records.map(r=>r.scheme).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function drawSelect(){const el=$("scheme"),old=el.value;el.innerHTML="";uniqueSchemes().forEach(name=>{const op=document.createElement("option");op.value=name;op.textContent=name;el.appendChild(op)});if(uniqueSchemes().includes(old))el.value=old;updateCalc()}
+function updateCalc(){
+ const scheme=$("scheme").value,amount=Number($("amount").value),days=Number($("days").value),basis=Number($("yearBasis").value);
+ const clear=m=>{$("slab").textContent=m;["perday","interest","principalOut","total"].forEach(id=>$(id).textContent="—");$("formula").textContent=""};
+ if(!scheme)return clear("PEHLE EXCEL IMPORT KAREIN");
+ if(!Number.isFinite(amount)||amount<=0||!Number.isInteger(days)||days<1)return clear("VALID AMOUNT & DAYS DAALEIN");
+ const month=Math.ceil(days/30);
+ if(month>12)return clear("12 MONTH SE ZYADA PERIOD — RATE MASTER CHECK KAREIN");
+ const candidates=records.filter(r=>r.scheme===scheme&&amount>=r.min&&(r.max===null||amount<=r.max)&&r.tenureDays>=days).sort((a,b)=>a.tenureDays-b.tenureDays);
+ if(!candidates.length)return clear("MATCHING AMOUNT / TENURE ROW NAHI MILI");
+ const row=candidates[0],rate=row.rates[month-1];
+ if(rate===null||rate===undefined||rate==="")return clear(`MONTH ${month} KA RATE MASTER ME KHAALI HAI`);
+ const perDay=amount*rate/100/basis,interest=perDay*days,total=amount+interest;
+ $("slab").textContent=`${scheme} · Month ${month} · ${rate.toFixed(2)}%`;
+ $("perday").textContent=money(perDay);$("interest").textContent=money(interest);$("principalOut").textContent=money(amount);$("total").textContent=money(total);
+ $("formula").textContent=`Type: ${row.type||"—"} · Amount range: ${money(row.min)} to ${row.max===null?"No limit":money(row.max)} · Master tenure: ${row.tenureDays} days · ${basis}-day basis · Interest = Principal × ${rate}% ÷ ${basis} × ${days}`;
+}
+function norm(v){return String(v??"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function parseHeader(headers){
+ const h=headers.map(norm);
+ const find=names=>h.findIndex(x=>names.includes(x));
+ const type=find(["type","loantype"]);
+ const scheme=find(["scheme","schemename"]);
+ const min=find(["minimumlimit","minlimit","minimumamount","minamount"]);
+ const max=find(["maxlimit","maximumlimit","maximumamount","maxamount"]);
+ const tenure=find(["tenuredays","tenureindays","tenure"]);
+ if(scheme<0||min<0||max<0||tenure<0)throw new Error("Required headings nahi mile. Type, Scheme, Minimum Limit, Max Limit, Tenure (Days) headings rakhein.");
+ const months=[];
+ h.forEach((x,i)=>{
+  let m=x.match(/^(\d{1,2})month(?:s)?(?:pa|rate|interest)?$/);
+  if(m&&Number(m[1])>=1&&Number(m[1])<=12)months[Number(m[1])-1]=i;
+ });
+ if(months.filter(x=>x!==undefined).length===0)throw new Error('Month columns nahi mile. Headings "1 Month", "2 Month" ... "12 Month" rakhein.');
+ return{type,scheme,min,max,tenure,months};
+}
+function num(v,label,blankNull=false){
+ if(v===null||v===undefined||String(v).trim()==="")return blankNull?null:NaN;
+ if(typeof v==="number")return v;
+ return Number(String(v).replace(/[₹,%\s,]/g,""));
+}
+function parseRows(rows){
+ if(!rows||rows.length<2)throw new Error("Excel file mein header aur data rows honi chahiye.");
+ const ix=parseHeader(rows[0]),out=[];
+ rows.slice(1).forEach((r,i)=>{
+  const scheme=String(r[ix.scheme]??"").trim();if(!scheme)return;
+  const min=num(r[ix.min]),max=num(r[ix.max], "max", true),tenureDays=num(r[ix.tenure]);
+  if(!Number.isFinite(min)||min<0)throw new Error(`Row ${i+2}: Minimum Limit valid number hona chahiye.`);
+  if(max!==null&&(!Number.isFinite(max)||max<min))throw new Error(`Row ${i+2}: Max Limit, Minimum Limit se kam nahi ho sakta.`);
+  if(!Number.isInteger(tenureDays)||tenureDays<1)throw new Error(`Row ${i+2}: Tenure (Days) valid whole number hona chahiye.`);
+  const rates=Array.from({length:12},(_,m)=>{
+   const col=ix.months[m];if(col===undefined)return null;
+   const v=num(r[col],"rate",true);
+   if(v!==null&&(!Number.isFinite(v)||v<0))throw new Error(`Row ${i+2}, Month ${m+1}: valid interest rate enter karein.`);
+   return v;
+  });
+  out.push({id:`r${Date.now()}_${i}_${Math.random().toString(36).slice(2,7)}`,type:ix.type>=0?String(r[ix.type]??"").trim():"",scheme,min,max,tenureDays,rates});
+ });
+ if(!out.length)throw new Error("File mein scheme rows nahi mili.");
+ return out;
+}
+function drawMaster(){
+ const body=$("masterRows");body.innerHTML="";
+ if(!records.length){body.innerHTML='<tr><td colspan="18" class="empty">Abhi scheme master import nahi hua. Excel file upload karein.</td></tr>';return}
+ records.forEach(r=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${esc(r.type)}</td><td><b>${esc(r.scheme)}</b></td><td>${esc(r.min)}</td><td>${r.max===null?"No limit":esc(r.max)}</td><td>${esc(r.tenureDays)}</td>${r.rates.map(v=>`<td>${v===null||v===undefined?"—":esc(v.toFixed(2)+"%")}</td>`).join("")}<td><button class="btn danger" data-delete="${esc(r.id)}">Delete</button></td>`;
+  body.appendChild(tr);
+ });
+}
+$("masterRows").addEventListener("click",e=>{
+ const b=e.target.closest("[data-delete]");if(!b)return;
+ const old=records;records=records.filter(r=>r.id!==b.dataset.delete);
+ if(!save()){records=old;return}drawMaster();drawSelect();toast("Rate row deleted");
+});
+function importRows(rows){
+ const fresh=parseRows(rows);
+ const old=records;records=fresh;
+ if(!save()){records=old;throw new Error("Browser mein data save nahi hua.")}
+ drawMaster();drawSelect();$("importStatus").textContent=`Success: ${fresh.length} rate rows import ho gayi, ${uniqueSchemes().length} unique schemes found.`;
+ toast("Scheme master imported");
+}
+async function loadXlsx(){if(window.XLSX)return;await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=resolve;s.onerror=()=>reject(new Error("XLSX file read karne ke liye internet chahiye. CSV offline import karein."));document.head.appendChild(s)})}
+function parseCSV(text){
+ const rows=[];let row=[],cell="",q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'&&text[i+1]==='"'&&q){cell+='"';i++}else if(ch==='"')q=!q;else if(ch===","&&!q){row.push(cell);cell=""}else if((ch==="\n"||ch==="\r")&&!q){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row);row=[];cell=""}else cell+=ch}
+ row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row);return rows;
+}
+$("importBtn").addEventListener("click",async()=>{
+ const file=$("excelFile").files[0];if(!file){alert("Pehle Excel file select karein.");return}
+ $("importStatus").textContent="File read ho rahi hai...";
+ try{const ext=file.name.split(".").pop().toLowerCase();let rows;
+  if(ext==="csv")rows=parseCSV(await file.text());
+  else{await loadXlsx();const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});}
+  importRows(rows);
+ }catch(err){$("importStatus").textContent="Import failed: "+err.message;alert("Import failed: "+err.message)}
+});
+$("templateBtn").addEventListener("click",()=>{
+ const header=["Type","Scheme","Minimum Limit","Max Limit","Tenure (Days)",...Array.from({length:12},(_,i)=>`${i+1} Month`)];
+ const sample=["Bullion","EXAMPLE",10000,49999,180,19.75,21,23,24,24,24,24,24,24,24,24,24];
+ const csv=[header,sample].map(row=>row.map(v=>`"${String(v)}"`).join(",")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="gold_loan_scheme_master_template.csv";a.click();URL.revokeObjectURL(url);
+});
+["amount","days","scheme","yearBasis"].forEach(id=>{$(id).addEventListener("input",updateCalc);$(id).addEventListener("change",updateCalc)});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("calc").classList.toggle("hidden",b.dataset.tab!=="calc");$("master").classList.toggle("hidden",b.dataset.tab!=="master");if(b.dataset.tab==="master")drawMaster()}));
+drawSelect();drawMaster();
+</script></body></html>
